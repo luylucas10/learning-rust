@@ -25,4 +25,28 @@ fn main() {
     }
     let a = a - 1;
     println!("value of the fourth a {a}");
+
+    let spaces = "     ";
+    let spaces = spaces.len();
+    println!("How many spaces are there?: {spaces}");
+
+    // compound types
+    // tuple
+    let tuple: (i8, u32, f32) = (100, 321, 2.1);
+    let tuple0 = tuple.0;
+    println!("{tuple0}");
+
+    let (a, b, c) = tuple;
+    println!("{a} {b} {c}");
+
+    //array
+    let arr: [u8; 6] = [1, 2, 3, 4, 5, 6];
+    for arr_element in arr {
+        print!("{arr_element}, ");
+    }
+
+    //try a bug
+    //let p = arr[7];
+    let p = arr[5];
+    println!("{p}");
 }
