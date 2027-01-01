@@ -50,16 +50,59 @@ fn main() {
     //     let p = arr[5];
     //     println!("{p}");
 
-    measure_unit(10, 'm');
+    //     measure_unit(10, 'm');
+    //
+    //     let sum_result = sum(103.1232143, -98.5453543);
+    //     println!("{sum_result}");
 
-    let sum_result = sum(103.1232143, -98.5453543);
-    println!("{sum_result}");
+    // control flow
+    let smaller = 16;
+    let greater = 10;
+    if smaller > greater {
+        println!("Smaller wins");
+    } else {
+        println!("Greater wins");
+    }
+
+    let condition = false;
+    let number = if condition { 5 } else { 6 };
+    println!("{number}");
+
+    let mut counter = 0;
+    let result = loop {
+        counter += 1;
+        if counter == 10 {
+            break counter * 2;
+        }
+    };
+
+    println!("the result is {result}");
+
+    let mut count = 0;
+    'counting_up: loop {
+        println!("count = {count}");
+        let mut remaining = 10;
+
+        loop {
+            println!("remaining = {remaining}");
+            if remaining == 9 {
+                break;
+            }
+            if count == 2 {
+                break 'counting_up;
+            }
+            remaining -= 1;
+        }
+
+        count += 1;
+    }
+    println!("End count = {count}");
 }
 
-fn measure_unit(value: u16, unit: char) {
-    println!("{value} {unit}");
-}
-
-fn sum(left: f64, right: f64) -> f64 {
-    left + right
-}
+// fn measure_unit(value: u16, unit: char) {
+//     println!("{value} {unit}");
+// }
+//
+// fn sum(left: f64, right: f64) -> f64 {
+//     left + right
+// }
